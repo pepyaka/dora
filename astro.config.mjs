@@ -44,6 +44,10 @@ export default defineConfig({
           label: "Regulations",
           items: [
             {
+              label: "Overview",
+              link: "regulations/overview",
+            },
+            {
               label: "Digital Operational Resilience Act",
               badge: "Regulation (EU) 2022/2554",
               collapsed: true,
