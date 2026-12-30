@@ -26,7 +26,8 @@ $("ol > li").each(function () {
 });
 
 // Replace single item line with splitted marker + text
-const markedItemRe = /^(?<marker>\(\w+\))\s*(?<text>.+)/;
+// Marker is '(a)', '‘(a)' in text quoted from another act, or a dash
+const markedItemRe = /^(?<marker>‘?\(\w+\)|—)\s*(?<text>.+)/;
 
 // Format all <ul> markers
 $("ul > li").each(function () {
@@ -61,6 +62,22 @@ $("ul > li").each(function () {
   $(this).prepend(`<div>${marker}</div>`);
 });
 
+// Keep columns with long text readable, wide tables scroll horizontally
+const longCellLength = 150;
+$("table").each(function () {
+  const $rows = $(this).find("tr");
+  $(this)
+    .find("th")
+    .each(function (n) {
+      const isLong = $rows
+        .toArray()
+        .some((row) => $(row).children().eq(n).text().length > longCellLength);
+      if (isLong) {
+        $(this).addClass("long-text-column");
+      }
+    });
+});
+
 // Set id for each <li>, exlude footnotes
 $("li:not(section.footnotes > ol > li)").each(function () {
   const $parents = $(this).parents();
@@ -71,7 +88,10 @@ $("li:not(section.footnotes > ol > li)").each(function () {
         return ($(this).index() + 1).toString();
       }
       if ($(this).is("ul > li")) {
-        return slug($(this).children("div").first().text());
+        return (
+          slug($(this).children("div").first().text()) ||
+          ($(this).index() + 1).toString()
+        );
       }
     })
     .toArray();
@@ -156,11 +176,19 @@ $("li:not(section.footnotes > ol > li)").each(function () {
       }
     }
 
+    & th.long-text-column {
+      min-width: 20rem;
+    }
+
     /* <ul> only could marked like: (a), (iv), (12) */
     & ul {
       @apply list-none text-justify mt-2 pl-0;
 
-      & li {
+      & ol {
+        @apply mb-0;
+      }
+
+      & > li {
         @apply flex gap-x-2;
         & > :first-child {
           @apply basis-6 shrink-0 text-nowrap;
