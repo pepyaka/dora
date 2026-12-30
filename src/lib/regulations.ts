@@ -1,4 +1,4 @@
-import { z } from "astro:content";
+import { z } from "astro/zod";
 import { glob, type Loader, type LoaderContext } from "astro/loaders";
 import { docsSchema } from "@astrojs/starlight/schema";
 

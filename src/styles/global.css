@@ -12,3 +12,8 @@
 :root {
   --sl-sidebar-width: 22.75rem;
 }
+
+/* Starlight 0.39+ reserves scrollbar space here, which narrows the sidebar */
+.sidebar-pane {
+  scrollbar-gutter: auto;
+}
