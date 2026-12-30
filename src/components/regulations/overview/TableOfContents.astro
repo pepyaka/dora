@@ -87,12 +87,15 @@ regEntries.forEach(({ id, data: { title }, headings }) => {
   const slugParts = id.split("/");
   const label = slugToLabel(slugParts[slugParts.length - 1]);
   const entryType = (label.split(" ")[0] || "").toLowerCase();
-  entries.push({
-    label,
-    slug: id,
-    entryType,
-    text: title,
-  });
+  // Acts without chapters keep all articles on one page: list only the articles
+  if (entryType !== "articles") {
+    entries.push({
+      label,
+      slug: id,
+      entryType,
+      text: title,
+    });
+  }
 
   //   // reset parts numbering on the page
   //   if (pageHeadingLevel < HeadingLevel.Chapter) {
@@ -168,37 +171,43 @@ regEntries.forEach(({ id, data: { title }, headings }) => {
   }
 
   /* Chapter */
-  .overview-toc-item:has(.chapter-number) {
+  .overview-toc-item:has(.chapter-number, .annex-number) {
     @apply mt-4;
   }
 
-  .chapter-number {
+  .chapter-number,
+  .annex-number {
     @apply text-xl md:text-2xl border-b-3;
   }
 
-  .chapter-text {
+  .chapter-text,
+  .annex-text {
     @apply text-xl;
   }
 
   /* Section */
-  .overview-toc-item:has(.section-number) {
+  .overview-toc-item:has(.section-number, .part-number) {
     @apply mt-4;
   }
 
-  .section-number {
+  .section-number,
+  .part-number {
     @apply text-lg md:text-xl border-b-2;
   }
 
-  .section-text {
+  .section-text,
+  .part-text {
     @apply text-lg;
   }
 
   /* Article */
-  .article-number {
+  .article-number,
+  .template-number {
     @apply text-base md:text-lg border-b-1;
   }
 
-  .article-text {
+  .article-text,
+  .template-text {
     @apply text-base;
   }
 </style>

@@ -56,6 +56,14 @@ export default defineConfig({
               ],
             },
             {
+              label: "DORA Directive",
+              badge: "Directive (EU) 2022/2556",
+              collapsed: true,
+              items: [
+                { autogenerate: { directory: "regulations/DORA Directive" } },
+              ],
+            },
+            {
               label: "ICT Risk Framework RTS",
               badge: "Commission Delegated Regulation (EU) 2024/1774",
               collapsed: true,
@@ -64,11 +72,83 @@ export default defineConfig({
               ],
             },
             {
+              label: "ICT Incident Reporting RTS",
+              badge: "Commission Delegated Regulation (EU) 2025/301",
+              collapsed: true,
+              items: [
+                { autogenerate: { directory: "regulations/ICT Incident Reporting RTS" } },
+              ],
+            },
+            {
               label: "ICT Incidents Classification",
               badge: "Commission Delegated Regulation (EU) 2024/1772",
               collapsed: true,
               items: [
                 { autogenerate: { directory: "regulations/ICT Incidents Classification" } },
+              ],
+            },
+            {
+              label: "ICT Incident Reporting Templates ITS",
+              badge: "Commission Implementing Regulation (EU) 2025/302",
+              collapsed: true,
+              items: [
+                { autogenerate: { directory: "regulations/ICT Incident Reporting Templates ITS" } },
+              ],
+            },
+            {
+              label: "Threat-Led Penetration Testing RTS",
+              badge: "Commission Delegated Regulation (EU) 2025/1190",
+              collapsed: true,
+              items: [
+                { autogenerate: { directory: "regulations/Threat-Led Penetration Testing RTS" } },
+              ],
+            },
+            {
+              label: "ICT Third-Party Policy RTS",
+              badge: "Commission Delegated Regulation (EU) 2024/1773",
+              collapsed: true,
+              items: [
+                { autogenerate: { directory: "regulations/ICT Third-Party Policy RTS" } },
+              ],
+            },
+            {
+              label: "ICT Subcontracting RTS",
+              badge: "Commission Delegated Regulation (EU) 2025/532",
+              collapsed: true,
+              items: [
+                { autogenerate: { directory: "regulations/ICT Subcontracting RTS" } },
+              ],
+            },
+            {
+              label: "Register of Information ITS",
+              badge: "Commission Implementing Regulation (EU) 2024/2956",
+              collapsed: true,
+              items: [
+                { autogenerate: { directory: "regulations/Register of Information ITS" } },
+              ],
+            },
+            {
+              label: "Critical Provider Designation",
+              badge: "Commission Delegated Regulation (EU) 2024/1502",
+              collapsed: true,
+              items: [
+                { autogenerate: { directory: "regulations/Critical Provider Designation" } },
+              ],
+            },
+            {
+              label: "Oversight Conduct RTS",
+              badge: "Commission Delegated Regulation (EU) 2025/295",
+              collapsed: true,
+              items: [
+                { autogenerate: { directory: "regulations/Oversight Conduct RTS" } },
+              ],
+            },
+            {
+              label: "Joint Examination Teams RTS",
+              badge: "Commission Delegated Regulation (EU) 2025/420",
+              collapsed: true,
+              items: [
+                { autogenerate: { directory: "regulations/Joint Examination Teams RTS" } },
               ],
             },
           ],

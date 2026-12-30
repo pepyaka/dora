@@ -141,6 +141,10 @@ export function regulationsSchema() {
 export function slugToLabel(slug: string): string {
   if (slug.length !== 0) {
     const parts = slug.split("-");
+    // Pages without a number, e.g. "articles" or a single "annex"
+    if (parts.length === 1) {
+      return slug.charAt(0).toUpperCase() + slug.slice(1).toLowerCase();
+    }
     let [label, num] = parts;
     if (parts.length > 2 || !label || !num) {
       console.error(`MALFORMED SLUG: ${slug}`)
