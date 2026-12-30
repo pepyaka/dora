@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from "astro/config";
+import { unified } from "@astrojs/markdown-remark";
 import starlight from "@astrojs/starlight";
 import tailwindcss from "@tailwindcss/vite";
 import {
@@ -11,6 +12,10 @@ import { remarkHeadingId } from "remark-custom-heading-id";
 
 // https://astro.build/config
 export default defineConfig({
+  // Keep the zero-specificity scoped styles Starlight used before 0.43
+  scopedStyleStrategy: "where",
+  // Astro 7 defaults to "jsx", which drops the space between inline elements
+  compressHTML: true,
   integrations: [
     starlight({
       title: "DORA",
@@ -42,31 +47,33 @@ export default defineConfig({
               label: "Digital Operational Resilience Act",
               badge: "Regulation (EU) 2022/2554",
               collapsed: true,
-              autogenerate: {
-                directory: "regulations/Digital Operational Resilience Act",
-              },
+              items: [
+                { autogenerate: { directory: "regulations/Digital Operational Resilience Act" } },
+              ],
             },
             {
               label: "ICT Risk Framework RTS",
               badge: "Commission Delegated Regulation (EU) 2024/1774",
               collapsed: true,
-              autogenerate: {
-                directory: "regulations/ICT Risk Framework RTS",
-              },
+              items: [
+                { autogenerate: { directory: "regulations/ICT Risk Framework RTS" } },
+              ],
             },
             {
               label: "ICT Incidents Classification",
               badge: "Commission Delegated Regulation (EU) 2024/1772",
               collapsed: true,
-              autogenerate: {
-                directory: "regulations/ICT Incidents Classification",
-              },
+              items: [
+                { autogenerate: { directory: "regulations/ICT Incidents Classification" } },
+              ],
             },
           ],
         },
         {
           label: "Templates",
-          autogenerate: { directory: "templates", collapsed: true },
+          items: [
+            { autogenerate: { directory: "templates", collapsed: true } },
+          ],
         },
         {
           label: "Contributing",
@@ -91,10 +98,12 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   markdown: {
-    remarkPlugins: [remarkDefinitionList, remarkHeadingId],
-    remarkRehype: {
-      handlers: defListHastHandlers,
-      footnoteLabelTagName: "div", // TODO: Replace tag with height
-    },
+    processor: unified({
+      remarkPlugins: [remarkDefinitionList, remarkHeadingId],
+      remarkRehype: {
+        handlers: defListHastHandlers,
+        footnoteLabelTagName: "div", // TODO: Replace tag with height
+      },
+    }),
   },
 });

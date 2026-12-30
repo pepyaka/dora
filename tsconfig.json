@@ -4,7 +4,7 @@
   "exclude": ["dist"],
   "compilerOptions": {
     "paths": {
-      "@starlight/*": ["./node_modules/@astrojs/starlight/*"]
+      "@starlight/*": ["./node_modules/@astrojs/starlight/dist/*"]
     }
   }
 }
