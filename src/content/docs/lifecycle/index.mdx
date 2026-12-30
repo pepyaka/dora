@@ -1,71 +1,122 @@
 ---
 title: Lifecycle
+description: The DORA compliance lifecycle under Regulation (EU) 2022/2554, phase by phase, with the articles behind each step.
 ---
 
-### **DORA-Based Company Lifecycle Stages**
+## The compliance lifecycle
 
-#### **1. Foundational Stage (Startup / Early Stage)**
+Compliance with the **Digital Operational Resilience Act (DORA)**, Regulation (EU) 2022/2554, is not a one-off project. The regulation has applied since **17 January 2025** ([Article 64](/regulations/digital-operational-resilience-act/chapter-ix#article-64)), and many of its duties repeat: frameworks are reviewed, systems are tested, contracts are monitored, and lessons from incidents feed back into the risk assessment.
 
-* **Deployment Frequency:** Monthly or ad hoc. Releases are large and risky.
-* **Lead Time for Changes:** Weeks to months. Heavy reliance on manual processes.
-* **Change Failure Rate:** High. Little automated testing; changes often break functionality.
-* **Time to Restore Service:** Days. Reactive incident response; lack of monitoring.
-* **Characteristics:**
+This page arranges those duties into seven phases:
 
-  * Code deployments are stressful.
-  * Minimal CI/CD setup, if any.
-  * Engineers spend more time on manual debugging.
-  * Focus is on product-market fit, not operational excellence.
+1. [**Scope**](#1-scope-and-proportionality) – find out which rules apply to you.
+2. [**Governance**](#2-governance-and-strategy) – make the management body responsible and set the strategy.
+3. [**Identify and protect**](#3-identify-protect-and-detect) – map functions, assets and risks, then put controls in place.
+4. [**Third parties**](#4-manage-ict-third-party-risk) – control ICT providers from selection to exit.
+5. [**Respond**](#5-handle-and-report-incidents) – manage, classify and report incidents, and recover from them.
+6. [**Test**](#6-test-resilience) – check that the controls and plans work.
+7. [**Review and improve**](#7-review-and-improve) – learn, report to management, and start again.
 
-#### **2. Growth Stage (Scaling Teams & Product)**
+:::caution[What is law and what is our reading]
+DORA does not define a lifecycle. The seven phases, their names and their order are **our own way of organising the rules**, and in practice the phases overlap. Statements that cite an article summarise the regulation. Anything marked **Our suggestion** is a judgement of this project, not a legal requirement.
+:::
 
-* **Deployment Frequency:** Weekly to biweekly.
-* **Lead Time for Changes:** Days to a week.
-* **Change Failure Rate:** Moderate. Some automation introduced.
-* **Time to Restore Service:** Hours to a day.
-* **Characteristics:**
+## The phases
 
-  * Basic CI/CD pipelines begin to emerge.
-  * On-call rotations and incident postmortems are introduced.
-  * Monitoring and observability tools are piloted.
-  * Focus begins to shift toward scalability and team velocity.
+### 1. Scope and proportionality
 
-#### **3. Optimization Stage (Mid-sized / Mature Tech Org)**
+* **Check that you are covered.** The regulation lists 20 types of financial entity, plus ICT third-party service providers, and sets out several exclusions ([Article 2](/regulations/digital-operational-resilience-act/chapter-i#article-2)).
+* **Check your size category.** Microenterprises, meaning most financial entities with fewer than 10 staff and an annual turnover and/or balance sheet total of up to EUR 2 million ([Article 3](/regulations/digital-operational-resilience-act/chapter-i#article-3), point 60), are exempt from a number of duties.
+* **Check whether the simplified framework applies.** For small and non-interconnected investment firms and certain exempted or small institutions, [Article 16](/regulations/digital-operational-resilience-act/chapter-ii#article-16) replaces Articles 5 to 15 with a shorter set of requirements.
+* **Apply proportionality.** Size, risk profile, and the nature, scale and complexity of services determine how the rules are implemented ([Article 4](/regulations/digital-operational-resilience-act/chapter-i#article-4)).
 
-* **Deployment Frequency:** Daily to multiple times per day.
-* **Lead Time for Changes:** Hours to days.
-* **Change Failure Rate:** Low and stable, due to improved test coverage and automation.
-* **Time to Restore Service:** less than 1 hour.
-* **Characteristics:**
+**Our suggestion:** record the outcome in a short scoping memo, then run a gap analysis against the phases below.
 
-  * Full CI/CD with automated testing and canary releases.
-  * Incident response playbooks and SLOs are established.
-  * Developer productivity tooling and platform engineering teams appear.
-  * Focus is on reducing friction and optimizing delivery.
+### 2. Governance and strategy
 
-#### **4. High Performance Stage (Elite DevOps Organization)**
+* **Management body.** It defines, approves, oversees and is responsible for the ICT risk management arrangements, and bears ultimate responsibility for ICT risk ([Article 5(2)](/regulations/digital-operational-resilience-act/chapter-ii#article-5-2)). Its members must keep their ICT risk knowledge up to date, including through regular training ([Article 5(4)](/regulations/digital-operational-resilience-act/chapter-ii#article-5-4)).
+* **ICT risk management framework.** It must be sound, comprehensive and well documented ([Article 6(1)](/regulations/digital-operational-resilience-act/chapter-ii#article-6-1)).
+* **Independent control.** Entities other than microenterprises assign ICT risk to a sufficiently independent control function ([Article 6(4)](/regulations/digital-operational-resilience-act/chapter-ii#article-6-4)).
+* **Digital operational resilience strategy.** It sets, among other things, the ICT risk tolerance level, the security objectives and the approach to testing ([Article 6(8)](/regulations/digital-operational-resilience-act/chapter-ii#article-6-8)).
 
-* **Deployment Frequency:** On-demand (multiple times per day or per commit).
-* **Lead Time for Changes:** Less than one hour.
-* **Change Failure Rate:** less than 15% or consistently improving.
-* **Time to Restore Service:** Minutes.
-* **Characteristics:**
+**Our suggestion:** start with the "Governance, Strategy and Planning" documents in the [template list](/templates/overview).
 
-  * Mature DevOps culture and SRE practices embedded.
-  * Continuous improvement through DORA metrics and feedback loops.
-  * Blameless retrospectives and resilience engineering.
-  * Focus is on business agility, reliability, and speed at scale.
+### 3. Identify, protect and detect
 
----
+* **Identify.** Classify and document ICT-supported business functions, the assets behind them and their dependencies, including on ICT third-party providers. Keep the inventories up to date ([Article 8](/regulations/digital-operational-resilience-act/chapter-ii#article-8)).
+* **Protect.** Put in place policies and controls for information security, network management, access, authentication, encryption, change management and patching ([Article 9](/regulations/digital-operational-resilience-act/chapter-ii#article-9)).
+* **Detect.** Set up mechanisms that spot anomalous activity promptly, with alert thresholds that trigger the incident response ([Article 10](/regulations/digital-operational-resilience-act/chapter-ii#article-10)).
+* **Prepare to recover.** Carry out a business impact analysis and adopt an ICT business continuity policy with response and recovery plans ([Article 11](/regulations/digital-operational-resilience-act/chapter-ii#article-11)), backup and restoration procedures ([Article 12](/regulations/digital-operational-resilience-act/chapter-ii#article-12)), and crisis communication plans ([Article 14](/regulations/digital-operational-resilience-act/chapter-ii#article-14)).
 
-### **Using the Lifecycle**
+The detailed requirements are in the [RTS on the ICT risk management framework](/regulations/ict-risk-framework-rts/overview), Delegated Regulation (EU) 2024/1774.
 
-Organizations can use this lifecycle model to:
+### 4. Manage ICT third-party risk
 
-* **Benchmark current capabilities.**
-* **Set goals for improvement across DORA metrics.**
-* **Identify key investments (e.g., CI/CD tooling, observability, DevOps culture).**
-* **Encourage cultural shifts toward autonomy, ownership, and reliability.**
+The financial entity remains fully responsible for compliance when it uses ICT providers ([Article 28(1)](/regulations/digital-operational-resilience-act/chapter-v#article-28-1)).
 
-Would you like this formatted into a diagram, PDF, or slide deck for presentation?
+* **Before signing.** Assess whether the service supports a critical or important function, carry out due diligence, and identify risks and conflicts of interest ([Article 28(4)](/regulations/digital-operational-resilience-act/chapter-v#article-28-4)). For critical or important functions, assess concentration risk as well ([Article 29](/regulations/digital-operational-resilience-act/chapter-v#article-29)).
+* **In the contract.** Include the mandatory provisions. Services that support critical or important functions need additional ones, such as audit rights and exit arrangements ([Article 30](/regulations/digital-operational-resilience-act/chapter-v#article-30)).
+* **During the contract.** Maintain a register of information on all ICT service contracts, report on new arrangements to the competent authority at least yearly, and inform it in a timely manner about planned contracts for critical or important functions ([Article 28(3)](/regulations/digital-operational-resilience-act/chapter-v#article-28-3)).
+* **At the end.** Have exit strategies for services that support critical or important functions, with documented and sufficiently tested exit plans ([Article 28(8)](/regulations/digital-operational-resilience-act/chapter-v#article-28-8)).
 
+Providers designated as critical are also overseen directly at EU level ([Article 31](/regulations/digital-operational-resilience-act/chapter-v#article-31) to [Article 44](/regulations/digital-operational-resilience-act/chapter-v#article-44)). That oversight does not replace the financial entity's own duties.
+
+### 5. Handle and report incidents
+
+* **Manage.** Run a process to detect, manage and notify ICT-related incidents, and record all incidents and significant cyber threats ([Article 17](/regulations/digital-operational-resilience-act/chapter-iii#article-17)).
+* **Classify.** Assess each incident against the criteria in [Article 18](/regulations/digital-operational-resilience-act/chapter-iii#article-18). The thresholds for a major incident are in the [RTS on incident classification](/regulations/ict-incidents-classification/overview), Delegated Regulation (EU) 2024/1772.
+* **Report.** Major incidents must be reported to the competent authority. Significant cyber threats may be notified voluntarily ([Article 19](/regulations/digital-operational-resilience-act/chapter-iii#article-19)).
+* **Inform clients.** Tell them without undue delay when a major incident affects their financial interests ([Article 19(3)](/regulations/digital-operational-resilience-act/chapter-iii#article-19-3)).
+
+The reports required by [Article 19(4)](/regulations/digital-operational-resilience-act/chapter-iii#article-19-4) have time limits set in Article 5 of [Delegated Regulation (EU) 2025/301](https://eur-lex.europa.eu/eli/reg_del/2025/301/oj):
+
+| Report | Time limit |
+| --- | --- |
+| Initial notification | Within 4 hours of classifying the incident as major, and no later than 24 hours after becoming aware of it. If it is classified as major only after those 24 hours, within 4 hours of classification. |
+| Intermediate report | Within 72 hours of submitting the initial notification |
+| Final report | No later than one month after the latest intermediate report |
+
+Article 5 also covers updated intermediate reports, delays, and deadlines that fall on weekends or bank holidays.
+
+### 6. Test resilience
+
+* **Testing programme.** Entities other than microenterprises maintain a risk-based programme, use independent testers (internal or external), and follow up on every issue found ([Article 24](/regulations/digital-operational-resilience-act/chapter-iv#article-24)). Microenterprises test too, with an approach that balances risk and resources ([Article 25(3)](/regulations/digital-operational-resilience-act/chapter-iv#article-25-3)).
+* **Types of test.** Examples include vulnerability scans, network security assessments, scenario-based tests and penetration testing ([Article 25(1)](/regulations/digital-operational-resilience-act/chapter-iv#article-25-1)).
+* **Continuity plans.** ICT business continuity plans and response and recovery plans are tested as well ([Article 11(6)](/regulations/digital-operational-resilience-act/chapter-ii#article-11-6)).
+* **Threat-led penetration testing (TLPT).** Only entities identified by their competent authority must do this ([Article 26](/regulations/digital-operational-resilience-act/chapter-iv#article-26)). Testers must meet the requirements of [Article 27](/regulations/digital-operational-resilience-act/chapter-iv#article-27).
+
+### 7. Review and improve
+
+* **Review incidents.** After a major incident disrupts core activities, analyse its causes and identify improvements ([Article 13(2)](/regulations/digital-operational-resilience-act/chapter-ii#article-13-2)).
+* **Feed lessons back.** Findings from tests, incidents and plan activations go into the ICT risk assessment ([Article 13(3)](/regulations/digital-operational-resilience-act/chapter-ii#article-13-3)).
+* **Train.** Security awareness programmes and resilience training are compulsory for all employees and senior management ([Article 13(6)](/regulations/digital-operational-resilience-act/chapter-ii#article-13-6)).
+* **Audit.** Entities other than microenterprises have the framework audited internally on a regular basis ([Article 6(6)](/regulations/digital-operational-resilience-act/chapter-ii#article-6-6)), and critical audit findings need a formal follow-up process ([Article 6(7)](/regulations/digital-operational-resilience-act/chapter-ii#article-6-7)).
+* **Review the framework.** Update it and be ready to submit a report on the review if the competent authority asks for one ([Article 6(5)](/regulations/digital-operational-resilience-act/chapter-ii#article-6-5)).
+* **Share intelligence.** Financial entities may exchange cyber threat information within trusted communities, and must notify the competent authority when they join or leave such an arrangement ([Article 45](/regulations/digital-operational-resilience-act/chapter-vi#article-45)).
+
+The results lead back to phase 2, or to phase 1 if your size, services or legal status has changed.
+
+## Recurring duties
+
+These are the main intervals set by the regulation. Entities under the simplified framework follow [Article 16](/regulations/digital-operational-resilience-act/chapter-ii#article-16) instead of the duties below that come from Articles 5 to 15.
+
+| Duty | How often | Article |
+| --- | --- | --- |
+| Review the ICT risk management framework | At least yearly (microenterprises: periodically), and after major incidents, supervisory instructions, or relevant test or audit conclusions | [Article 6(5)](/regulations/digital-operational-resilience-act/chapter-ii#article-6-5) |
+| Review the classification of functions and assets, and the risk scenarios | At least yearly | [Article 8(1)](/regulations/digital-operational-resilience-act/chapter-ii#article-8-1) and (2) |
+| Assess the risk of legacy ICT systems | At least yearly (not microenterprises) | [Article 8(7)](/regulations/digital-operational-resilience-act/chapter-ii#article-8-7) |
+| Test ICT continuity, response and recovery plans | At least yearly, and after substantive changes to systems supporting critical or important functions | [Article 11(6)](/regulations/digital-operational-resilience-act/chapter-ii#article-11-6) |
+| Report findings and recommendations from senior ICT staff to the management body | At least yearly | [Article 13(5)](/regulations/digital-operational-resilience-act/chapter-ii#article-13-5) |
+| Test all systems and applications supporting critical or important functions | At least yearly (not microenterprises) | [Article 24(6)](/regulations/digital-operational-resilience-act/chapter-iv#article-24-6) |
+| Carry out TLPT | At least every 3 years, for identified entities; the authority may adjust the frequency | [Article 26(1)](/regulations/digital-operational-resilience-act/chapter-iv#article-26-1) |
+| Report on new ICT service arrangements to the competent authority | At least yearly | [Article 28(3)](/regulations/digital-operational-resilience-act/chapter-v#article-28-3) |
+
+**Our suggestion:** put these duties in one annual calendar with a named owner for each, and time the framework review so that it can use the year's test and audit results.
+
+## Supervision
+
+Competent authorities can request documents, carry out on-site inspections, and require corrective measures. Member States set the administrative penalties, which can also apply to members of the management body under national law ([Article 50](/regulations/digital-operational-resilience-act/chapter-vii#article-50)).
+
+:::note
+This page is for informational purposes only and does not constitute legal or regulatory advice. For the official text, see [Regulation (EU) 2022/2554](https://eur-lex.europa.eu/eli/reg/2022/2554/oj). National rules and guidance from your competent authority may add detail.
+:::
