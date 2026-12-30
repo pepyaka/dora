@@ -10,7 +10,7 @@ This document is the inventory of residual ICT risks that \[Company Name\] has f
 
 ### 1.2. Scope
 
-This document covers residual ICT risks that still exceed the risk tolerance level after treatment, or for which further treatment is not planned. Residual risks within the risk tolerance level do not need formal acceptance. They are documented and monitored in the Risk Assessment Table and the Risk Treatment Table.
+This document covers residual ICT risks that exceed the risk tolerance level after the treatment measures implemented so far. Residual risks within the risk tolerance level do not need formal acceptance. They are documented and monitored in the Risk Assessment Table and the Risk Treatment Table.
 
 ### 1.3. Intended Users
 
