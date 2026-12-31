@@ -37,17 +37,20 @@ This document is intended for the Management Body, senior management, business o
 ### 3.1. Responsibilities
 
 * **Management Body:** Approves this strategy, decides on exits from ICT services supporting critical or important functions, provides resources, and receives the results of tests and post-exit reviews.  
-* **Chief Technology Officer (CTO):** Owns this strategy, activates exit plans, and is accountable for technical execution.  
+* **Supplier Security Manager:** Owns and maintains this strategy, monitors triggers, ensures that every contractual arrangement in scope has a current and tested exit plan, and reports to the Management Body.  
+* **Chief Technology Officer (CTO):** Activates exit plans, is accountable for technical execution, and provides technical input to this strategy.  
 * **Exit Project Manager:** A senior manager appointed for each exit. Coordinates the team, tracks progress, and reports to the CTO and senior management.  
-* **Supplier Security Manager:** Monitors triggers, ensures that every contractual arrangement in scope has an exit plan, and coordinates the annual review.  
-* **Business Owners:** Maintain the exit plan for each ICT service they use, define acceptable downtime, and accept the service after migration.  
+* **Business Owners:** Own and maintain the exit plan for each ICT service they use, define acceptable downtime, and accept the service after migration.  
 * **IT Operations:** Prepares the alternative environment, migrates data and systems, and decommissions the old service.  
-* **Chief Information Security Officer (CISO):** Approves the security of the transfer and the new environment, and verifies the revocation of access and the deletion of data.  
+* **Chief Information Security Officer (CISO):** Independently reviews this strategy before approval, approves the security of the transfer and the new environment, and verifies the revocation of access and the deletion of data.  
 * **Data Protection Officer (DPO):** Advises on the transfer and deletion of personal data.  
 * **Procurement and Legal:** Negotiates exit clauses, issues notices, and manages contractual obligations and claims.  
 * **Compliance:** Communicates with the competent authority and updates the register of information.  
 * **Business Continuity Manager:** Aligns exit plans with the Business Continuity Plan and activates contingency measures.  
-* **Communication Specialist:** Prepares internal, client, and media communication.
+* **Communication Specialist:** Prepares internal, client, and media communication.  
+* **Internal Audit:** Independently reviews compliance with this strategy and includes exit plans in the audit plan.
+
+A deputy must be appointed for the owner of this strategy and for the owner of each exit plan. If \[Company Name\] has no separate supplier role, a member of senior management, such as the CTO, may own this strategy, provided that the CISO or the ICT Risk Control Function reviews it independently.
 
 ### 3.2. Responsibility Matrix
 
@@ -55,8 +58,9 @@ R = responsible, A = accountable, C = consulted, I = informed.
 
 | Activity | Management Body | CTO | Exit Project Manager | Supplier Security Manager | Business Owner | IT Operations | CISO | Procurement and Legal | Compliance |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| Maintain this strategy | A | C | – | R | C | C | C | C | C |
 | Maintain the exit plan | I | C | – | C | A, R | C | C | C | I |
-| Test the exit plan | I | A | – | C | R | R | C | I | I |
+| Test the exit plan | I | R | – | A | R | R | C | I | I |
 | Decide on the exit | A | R | – | C | C | I | C | C | C |
 | Activate the plan | I | A, R | I | I | C | I | I | I | I |
 | Issue the termination notice | I | A | C | C | I | I | I | R | I |
@@ -141,7 +145,18 @@ Each contractual arrangement in scope must have a documented exit plan before th
 * Communication.  
 * Record of tests and reviews.
 
-### 6.3. Storage
+### 6.3. Maintenance
+
+The business owner must review the exit plan at least annually, and update it after:
+
+* A new, renewed, or amended contract.  
+* A change of subcontractor, location, or ownership of the provider.  
+* A significant change to the service, its data, or the functions it supports.  
+* A major incident, a failed test, or a warning sign found through monitoring.
+
+The Supplier Security Manager must check that reviews are completed and that the plan is consistent with this strategy.
+
+### 6.4. Storage
 
 Exit plans must be classified under the Information Classification Policy, version-controlled, and accessible if the provider's service is not available.
 
@@ -214,16 +229,36 @@ After each exit, the Exit Project Manager must prepare a report that covers:
 
 The register of information, the asset inventory, and the risk assessment must be updated. The new provider requires its own exit plan.
 
-## 12\. Review and Maintenance
+## 12\. Performance Measures
+
+The Supplier Security Manager must report the following measures to the Management Body at least \[annually\]:
+
+| Measure | Target |
+| :---- | :---- |
+| Contractual arrangements in scope with an approved exit plan | 100% |
+| Exit plans reviewed in the last 12 months | 100% |
+| Exit plans tested in the last 12 months | 100% |
+| Tests that met the RTO, the RPO, and the planned timeline | \[percentage\] |
+| ICT services in scope without a realistic alternative | \[number\], each with an accepted residual risk |
+| Overdue actions from tests, audits, and post-exit reviews | 0 |
+
+## 13\. Review and Maintenance
 
 This strategy was approved by the Management Body on \[date\] and is valid from \[date\].
 
-The CTO must review this strategy at least annually, and after each exit, significant test result, or change in legal requirements. Updates require approval by the Management Body.
+The Supplier Security Manager must review this strategy at least annually, and after:
 
-## 13\. References
+* An exit, or the activation of an exit plan.  
+* A failed test or a relevant audit finding.  
+* A major ICT-related incident involving a provider.  
+* A change in legal requirements, or in the Digital Operational Resilience Strategy.
 
-* DORA Article 28(7) and (8), Article 29, and Article 30(2) and (3)  
-* CDR 2024-1773 Article 10  
+The owner prepares the update with input from the CTO, the CISO reviews it, and the Management Body approves it. The version, date, and reason for each change must be recorded.
+
+## 14\. References
+
+* DORA Article 5(2) and (3), Article 28(7) and (8), Article 29, and Article 30(2) and (3)  
+* CDR 2024-1773 Article 3 and Article 10  
 * CDR 2025-532 Article 6  
 * Regulation (EU) 2023/2854 (Data Act) Articles 23 to 31  
 * ISO/IEC 27001 standard, controls A.5.19, A.5.20, A.5.21, A.5.22, A.5.23, and A.5.30  

@@ -215,7 +215,7 @@ This plan must be tested at least annually and after material changes, in accord
 
 This plan was approved by \[senior management role\] on \[date\] and is valid from \[date\].
 
-The business owner must review this plan at least annually, and after each test, significant incident, contract change, or change to the service. After an exit, the lessons learned must be recorded in the post-exit review.
+The business owner owns this plan and must review it at least annually, and after the events listed in Section 6.3 of the ICT Service Exit Strategy. The Supplier Security Manager checks that the review is complete. After an exit, the lessons learned must be recorded in the post-exit review.
 
 ## 13\. References
 

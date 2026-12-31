@@ -54,6 +54,7 @@ A member of senior management or a dedicated role, \[job title\], that monitors 
 * Determining, together with business owners, which ICT services support critical or important functions.  
 * Coordinating risk assessments, due diligence, and the audit program.  
 * Defining the security clauses and the level of assurance required.  
+* Owning the ICT Service Exit Strategy and ensuring that exit plans are maintained and tested.  
 * Reporting to the Management Body on arrangements, planned material changes, and their impact at least \[frequency\].
 
 ### 3.3. Business Owners
